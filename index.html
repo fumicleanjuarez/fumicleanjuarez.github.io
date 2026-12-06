@@ -197,11 +197,13 @@ footer a:hover{text-decoration:underline}
 /* Flotantes */
 .fab-wa{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#22c064;box-shadow:0 14px 30px rgba(34,192,100,.4);display:flex;align-items:center;justify-content:center;transition:transform .25s}
 .fab-wa:hover{transform:translateY(-3px) scale(1.04)}
-.fab-chat{position:fixed;right:20px;bottom:94px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--navy);box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;transition:transform .25s}
+.fab-chat{position:fixed;left:24px;bottom:24px;z-index:1900;width:60px;height:60px;border-radius:50%;background:var(--navy);box-shadow:var(--shadow-lg);display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;transition:transform .25s}
 .fab-chat:hover{transform:translateY(-3px) scale(1.04)}
 .fab-chat svg,.fab-wa svg{width:30px;height:30px}
+/* Con el chat abierto se ocultan las burbujas flotantes para que nada se encime */
+body.chat-open .fab-wa,body.chat-open .fab-chat{display:none}
 /* Chatbot */
-.chat{position:fixed;right:20px;bottom:168px;z-index:70;width:min(370px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden;display:none;flex-direction:column;height:min(560px,calc(100dvh - 190px))}
+.chat{position:fixed;left:24px;bottom:96px;z-index:2000;width:360px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden;display:none;flex-direction:column;height:540px;max-height:calc(100vh - 130px)}
 .chat.open{display:flex;animation:rise .3s ease}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .chat-head{background:var(--navy);color:#fff;padding:16px 20px;display:flex;gap:12px;align-items:center;flex:none}
@@ -224,7 +226,6 @@ footer a:hover{text-decoration:underline}
 .chat-form button{background:var(--amber);color:var(--navy);border:0;border-radius:999px;padding:0 20px;font-weight:800;cursor:pointer;font-family:inherit}
 /* Compacto móvil: ocultos en escritorio, se activan a 640px o menos */
 .quick-nav{display:none}
-.mobile-bar{display:none}
 /* Reveal: el contenido siempre es visible; la animación es solo un realce */
 .reveal{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
@@ -262,19 +263,17 @@ footer a:hover{text-decoration:underline}
   section[id],div[id="inicio"]{scroll-margin-top:118px}
   #servicios,#proceso,#dudas{scroll-margin-top:118px}
   .fab-wa{right:16px;bottom:16px}
-  .fab-chat{right:16px;bottom:90px}
 }
 @media (max-width:380px){
   .brand b{font-size:.96rem}
   .nav .btn-wa.btn-sm{padding:8px 11px;font-size:.82rem}
   .nav-links a{padding:8px 10px;font-size:.85rem}
 }
-/* Versión compacta en celular (640px o menos): barra inferior fija, accesos rápidos,
+/* Versión compacta en celular (640px o menos): accesos rápidos,
    carruseles con snap en diferencia y proceso, y menos aire entre secciones.
    En escritorio nada de esto aplica. */
 @media (max-width:640px){
-  :root{--mbar:calc(72px + env(safe-area-inset-bottom, 0px))}
-  body{padding-bottom:var(--mbar);overflow-x:clip}
+  body{overflow-x:clip}
   section{padding:46px 0}
   .hero{padding-bottom:52px}
   .trust{margin-top:38px}
@@ -284,11 +283,6 @@ footer a:hover{text-decoration:underline}
   .quick-nav{display:flex;gap:10px;padding-top:20px}
   .quick-nav a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 8px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);color:var(--navy);font-weight:800;font-size:.95rem;text-decoration:none}
   .quick-nav a:active{background:var(--soft)}
-  .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 16px calc(10px + env(safe-area-inset-bottom, 0px));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(13,27,62,.10)}
-  .mobile-bar .btn{flex:1}
-  .fab-wa{bottom:calc(var(--mbar) + 12px)}
-  .fab-chat{bottom:calc(var(--mbar) + 86px)}
-  .chat{left:16px;right:16px;width:auto;bottom:calc(var(--mbar) + 158px);height:min(560px,calc(100dvh - var(--mbar) - 182px))}
   .chat-form input{font-size:16px}
   .grid-4,.steps{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-left:-22px;margin-right:-22px;padding:8px 22px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .grid-4::-webkit-scrollbar,.steps::-webkit-scrollbar{display:none}
@@ -825,11 +819,6 @@ footer a:hover{text-decoration:underline}
   <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
 </a>
 
-<!-- Barra inferior fija con cotización: solo en celular -->
-<div class="mobile-bar">
-  <a class="btn btn-wa" href="https://wa.me/526563859489" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
-</div>
-
 <!-- Chatbot -->
 <div class="chat" id="chatPanel" role="dialog" aria-label="Asistente de Fumiclean Juárez">
   <div class="chat-head">
@@ -899,8 +888,13 @@ footer a:hover{text-decoration:underline}
   function botReply(text){
     setTimeout(function(){ addMsg(answerFor(text), 'bot'); }, 350);
   }
+  function closeChat(){
+    panel.classList.remove('open');
+    document.body.classList.remove('chat-open');
+  }
   function openChat(){
     panel.classList.add('open');
+    document.body.classList.add('chat-open');
     if(!started){
       started = true;
       addMsg("¡Hola! 👋 Soy el asistente de <b>Fumiclean Juárez</b>. Te ayudo con precios, garantía, visitas y seguridad. Toca un tema o escribe tu duda.", 'bot');
@@ -908,9 +902,9 @@ footer a:hover{text-decoration:underline}
     setTimeout(function(){ document.getElementById('chatInput').focus(); }, 80);
   }
   toggle.addEventListener('click', function(){
-    if(panel.classList.contains('open')){ panel.classList.remove('open'); } else { openChat(); }
+    if(panel.classList.contains('open')){ closeChat(); } else { openChat(); }
   });
-  document.getElementById('chatClose').addEventListener('click', function(){ panel.classList.remove('open'); });
+  document.getElementById('chatClose').addEventListener('click', closeChat);
   document.getElementById('chatChips').addEventListener('click', function(e){
     var b = e.target.closest('.chip'); if(!b) return;
     var labels = {precios:"Quiero ver los precios", garantia:"¿Cómo es la garantía?", visitas:"¿Cuántas visitas son?", seguridad:"¿Es seguro para mascotas y bebés?", agendar:"Quiero agendar"};
