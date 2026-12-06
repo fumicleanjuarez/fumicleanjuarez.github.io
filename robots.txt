@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.fumicleanjuarez.com/sitemap.xml
+Sitemap: https://www.fumicleanjuarez.com.mx/sitemap.xml
