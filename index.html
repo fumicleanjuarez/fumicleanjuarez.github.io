@@ -201,27 +201,30 @@ footer a:hover{text-decoration:underline}
 .fab-chat:hover{transform:translateY(-3px) scale(1.04)}
 .fab-chat svg,.fab-wa svg{width:30px;height:30px}
 /* Chatbot */
-.chat{position:fixed;right:20px;bottom:168px;z-index:70;width:min(370px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden;display:none;flex-direction:column;max-height:min(560px,calc(100dvh - 190px))}
+.chat{position:fixed;right:20px;bottom:168px;z-index:70;width:min(370px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden;display:none;flex-direction:column;height:min(560px,calc(100dvh - 190px))}
 .chat.open{display:flex;animation:rise .3s ease}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.chat-head{background:var(--navy);color:#fff;padding:16px 20px;display:flex;gap:12px;align-items:center}
+.chat-head{background:var(--navy);color:#fff;padding:16px 20px;display:flex;gap:12px;align-items:center;flex:none}
 .chat-head img{width:42px;height:42px;border-radius:50%}
 .chat-head b{display:block;font-size:1rem;line-height:1.2}
 .chat-head span{font-size:.8rem;color:#c6cfe6}
 .chat-head button{margin-left:auto;background:transparent;border:0;color:#fff;font-size:1.5rem;cursor:pointer;width:40px;height:40px}
-.chat-body{padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;background:var(--bg);flex:1}
+.chat-body{padding:18px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;background:var(--bg);flex:1 1 auto;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .msg{max-width:86%;padding:12px 16px;border-radius:16px;font-size:.93rem;line-height:1.55;white-space:pre-line}
 .msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start;box-shadow:var(--shadow)}
 .msg.user{background:var(--navy);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
 .msg a{color:var(--amber-dark);font-weight:800}
 .msg.user a{color:var(--amber)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px;background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 18px;background:#fff;border-top:1px solid var(--line);flex:none;position:relative;z-index:2}
 .chip{border:1px solid var(--navy);color:var(--navy);background:#fff;border-radius:999px;padding:8px 14px;font-size:.83rem;font-weight:700;cursor:pointer;transition:background .2s,color .2s;font-family:inherit}
 .chip:hover{background:var(--navy);color:#fff}
-.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff;flex:none}
 .chat-form input{flex:1;border:1px solid var(--line);border-radius:999px;padding:11px 16px;font-family:inherit;font-size:.93rem;min-height:44px}
 .chat-form input:focus{outline:2px solid var(--amber);border-color:transparent}
 .chat-form button{background:var(--amber);color:var(--navy);border:0;border-radius:999px;padding:0 20px;font-weight:800;cursor:pointer;font-family:inherit}
+/* Compacto móvil: ocultos en escritorio, se activan a 640px o menos */
+.quick-nav{display:none}
+.mobile-bar{display:none}
 /* Reveal: el contenido siempre es visible; la animación es solo un realce */
 .reveal{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
@@ -265,6 +268,31 @@ footer a:hover{text-decoration:underline}
   .brand b{font-size:.96rem}
   .nav .btn-wa.btn-sm{padding:8px 11px;font-size:.82rem}
   .nav-links a{padding:8px 10px;font-size:.85rem}
+}
+/* Versión compacta en celular (640px o menos): barra inferior fija, accesos rápidos,
+   carruseles con snap en diferencia y proceso, y menos aire entre secciones.
+   En escritorio nada de esto aplica. */
+@media (max-width:640px){
+  :root{--mbar:calc(72px + env(safe-area-inset-bottom, 0px))}
+  body{padding-bottom:var(--mbar);overflow-x:clip}
+  section{padding:46px 0}
+  .hero{padding-bottom:52px}
+  .trust{margin-top:38px}
+  .sec-head{margin-bottom:28px}
+  .closing{padding:38px 24px}
+  footer{padding-bottom:26px}
+  .quick-nav{display:flex;gap:10px;padding-top:20px}
+  .quick-nav a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 8px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);color:var(--navy);font-weight:800;font-size:.95rem;text-decoration:none}
+  .quick-nav a:active{background:var(--soft)}
+  .mobile-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 16px calc(10px + env(safe-area-inset-bottom, 0px));background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(13,27,62,.10)}
+  .mobile-bar .btn{flex:1}
+  .fab-wa{bottom:calc(var(--mbar) + 12px)}
+  .fab-chat{bottom:calc(var(--mbar) + 86px)}
+  .chat{left:16px;right:16px;width:auto;bottom:calc(var(--mbar) + 158px);height:min(560px,calc(100dvh - var(--mbar) - 182px))}
+  .chat-form input{font-size:16px}
+  .grid-4,.steps{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-left:-22px;margin-right:-22px;padding:8px 22px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .grid-4::-webkit-scrollbar,.steps::-webkit-scrollbar{display:none}
+  .grid-4>.card,.steps>.step{flex:0 0 84%;scroll-snap-align:start}
 }
 </style>
 </head>
@@ -323,6 +351,13 @@ footer a:hover{text-decoration:underline}
       </div>
     </div>
   </div>
+
+  <!-- Accesos rápidos: solo se muestran en celular -->
+  <nav class="quick-nav wrap" aria-label="Accesos rápidos">
+    <a href="#servicios">Precios</a>
+    <a href="#proceso">Proceso</a>
+    <a href="#dudas">Dudas</a>
+  </nav>
 
   <!-- NUESTRA DIFERENCIA: CONTROL INTEGRADO -->
   <section style="padding-top:30px;padding-bottom:0">
@@ -789,6 +824,11 @@ footer a:hover{text-decoration:underline}
 <a class="fab-wa" href="https://wa.me/526563859489" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">
   <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
 </a>
+
+<!-- Barra inferior fija con cotización: solo en celular -->
+<div class="mobile-bar">
+  <a class="btn btn-wa" href="https://wa.me/526563859489" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+</div>
 
 <!-- Chatbot -->
 <div class="chat" id="chatPanel" role="dialog" aria-label="Asistente de Fumiclean Juárez">
