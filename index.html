@@ -198,8 +198,6 @@ footer a:hover{text-decoration:underline}
 .fab-wa{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#22c064;box-shadow:0 14px 30px rgba(34,192,100,.4);display:flex;align-items:center;justify-content:center;transition:transform .25s}
 .fab-wa:hover{transform:translateY(-3px) scale(1.04)}
 .fab-wa svg{width:30px;height:30px}
-/* Compacto móvil: ocultos en escritorio, se activan a 640px o menos */
-.quick-nav{display:none}
 /* Reveal: el contenido siempre es visible; la animación es solo un realce */
 .reveal{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){
@@ -243,7 +241,7 @@ footer a:hover{text-decoration:underline}
   .nav .btn-wa.btn-sm{padding:8px 11px;font-size:.82rem}
   .nav-links a{padding:8px 10px;font-size:.85rem}
 }
-/* Versión compacta en celular (640px o menos): accesos rápidos,
+/* Versión compacta en celular (640px o menos):
    carruseles con snap en diferencia y proceso, y menos aire entre secciones.
    En escritorio nada de esto aplica. */
 @media (max-width:640px){
@@ -254,9 +252,6 @@ footer a:hover{text-decoration:underline}
   .sec-head{margin-bottom:28px}
   .closing{padding:38px 24px}
   footer{padding-bottom:26px}
-  .quick-nav{display:flex;gap:10px;padding-top:20px}
-  .quick-nav a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 8px;background:#fff;border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);color:var(--navy);font-weight:800;font-size:.95rem;text-decoration:none}
-  .quick-nav a:active{background:var(--soft)}
   .grid-4,.steps{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-left:-22px;margin-right:-22px;padding:8px 22px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
   .grid-4::-webkit-scrollbar,.steps::-webkit-scrollbar{display:none}
   .grid-4>.card,.steps>.step{flex:0 0 84%;scroll-snap-align:start}
@@ -318,13 +313,6 @@ footer a:hover{text-decoration:underline}
       </div>
     </div>
   </div>
-
-  <!-- Accesos rápidos: solo se muestran en celular -->
-  <nav class="quick-nav wrap" aria-label="Accesos rápidos">
-    <a href="#servicios">Precios</a>
-    <a href="#proceso">Proceso</a>
-    <a href="#dudas">Dudas</a>
-  </nav>
 
   <!-- NUESTRA DIFERENCIA: CONTROL INTEGRADO -->
   <section style="padding-top:30px;padding-bottom:0">
