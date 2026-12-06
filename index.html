@@ -237,12 +237,34 @@ footer a:hover{text-decoration:underline}
   section{padding:60px 0}
 }
 @media (max-width:560px){
-  .nav-links{display:none}
   .steps{grid-template-columns:1fr}
   .ba{grid-template-columns:1fr}
   .ba img{height:280px}
   .trust{grid-template-columns:1fr}
-  .brand span{display:none}
+}
+/* Header móvil: completo y ordenado en 640px o menos, sin ocultar menú ni nombre */
+@media (max-width:640px){
+  header{overflow:hidden}
+  header .wrap{padding-left:16px;padding-right:16px}
+  .nav{flex-wrap:wrap;gap:4px 10px;padding:10px 0 8px;align-items:center;max-width:100%}
+  .brand{order:1;flex:1 1 auto;min-width:0;gap:9px;margin-right:0}
+  .brand img{width:38px;height:38px;flex:none}
+  .brand>span{display:block;min-width:0}
+  .brand b{font-size:1.02rem;white-space:nowrap;line-height:1.15}
+  .brand>span>span{display:none}
+  .nav .btn-wa.btn-sm{order:2;flex:none;margin-left:auto;padding:8px 14px;font-size:.86rem;min-height:40px}
+  .nav-links{display:flex;order:3;flex:1 1 100%;width:100%;max-width:100%;justify-content:center;gap:2px;margin-top:4px;flex-wrap:nowrap}
+  .nav-links a{font-size:.88rem;font-weight:700;padding:8px 13px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+  .hero{padding-top:34px}
+  section[id],div[id="inicio"]{scroll-margin-top:118px}
+  #servicios,#proceso,#dudas{scroll-margin-top:118px}
+  .fab-wa{right:16px;bottom:16px}
+  .fab-chat{right:16px;bottom:90px}
+}
+@media (max-width:380px){
+  .brand b{font-size:.96rem}
+  .nav .btn-wa.btn-sm{padding:8px 11px;font-size:.82rem}
+  .nav-links a{padding:8px 10px;font-size:.85rem}
 }
 </style>
 </head>
