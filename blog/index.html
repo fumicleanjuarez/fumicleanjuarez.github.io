@@ -233,7 +233,19 @@ footer .faith .verse{font-family:"Lora",serif;font-style:italic;color:var(--navy
   .ba{grid-template-columns:1fr}
   .ba img{height:280px}
   .trust{grid-template-columns:1fr}
-  .brand span{display:none}
+  /* Nombre de marca visible junto al logo en la fila 1 del header móvil: una sola línea, sin subtítulo, sin empujar el botón de WhatsApp */
+  .nav{gap:10px}
+  .brand{flex:1 1 auto;min-width:0;gap:9px}
+  .brand img{width:40px;height:40px}
+  .brand>span{display:block;min-width:0}
+  .brand b{font-size:.98rem;white-space:nowrap;text-transform:uppercase;letter-spacing:.01em}
+  .brand>span>span{display:none}
+  .nav .btn{flex:none}
+}
+@media (max-width:360px){
+  .brand{gap:7px}
+  .brand img{width:36px;height:36px}
+  .brand b{font-size:.86rem}
 }
 
 /* Header en móvil: dos filas — fila 1 logo + WhatsApp, fila 2 menú completo visible en una línea, sin hamburguesa */
