@@ -15,6 +15,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2HTS5QL91D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2HTS5QL91D');
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Fumiclean Juárez","url":"https://www.fumicleanjuarez.com.mx/","telephone":"+52-656-385-9489","areaServed":"Ciudad Juárez, Chihuahua y área metropolitana","priceRange":"$$","sameAs":["https://www.facebook.com/fumicleanjuarez"],"review":[{"@type":"Review","author":{"@type":"Person","name":"Karely Leyva Ortega"},"reviewRating":{"@type":"Rating","ratingValue":"5"},"reviewBody":"Excelente servicio de fumigación, atención al cliente y puntualidad. Aclaran tus dudas y son muy amables."},{"@type":"Review","author":{"@type":"Person","name":"Flor Argumedo"},"reviewRating":{"@type":"Rating","ratingValue":"5"},"reviewBody":"Recomendados, muy profesionales. Excelente servicio, otorgan confianza y son muy amables."},{"@type":"Review","author":{"@type":"Person","name":"Daniel Segura Galicia"},"reviewRating":{"@type":"Rating","ratingValue":"5"},"reviewBody":"Excelente servicio, amable, te explica bien y muy buen resultado, se los recomiendo"}]}
 </script>
@@ -914,6 +922,30 @@ footer a:hover{text-decoration:underline}
   } else {
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
+})();
+</script>
+<script>
+(function(){
+  // Medición GA4: clics a WhatsApp como evento clic_whatsapp.
+  // Defensivo: si gtag no cargó (bloqueador), el clic sigue funcionando sin errores.
+  document.addEventListener('click', function(e){
+    try {
+      var link = e.target && e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
+      if(!link) return;
+      if(typeof window.gtag !== 'function') return;
+      var seccion = (link.textContent || '').replace(/\s+/g, ' ').trim();
+      if(!seccion) seccion = link.getAttribute('aria-label') || '';
+      if(!seccion){
+        var ctx = link.closest('article, section, .card, .closing, header, footer, .guarantee');
+        var head = ctx ? ctx.querySelector('h2, h3') : null;
+        seccion = head ? (head.textContent || '').replace(/\s+/g, ' ').trim() : 'WhatsApp';
+      }
+      window.gtag('event', 'clic_whatsapp', {
+        'seccion': seccion.slice(0, 100),
+        'pagina': window.location.pathname
+      });
+    } catch(err) { /* nunca bloquear el clic a WhatsApp */ }
+  }, true);
 })();
 </script>
 </body>
