@@ -229,12 +229,20 @@ footer .faith .verse{font-family:"Lora",serif;font-style:italic;color:var(--navy
   section{padding:60px 0}
 }
 @media (max-width:560px){
-  .nav-links{display:none}
   .steps{grid-template-columns:1fr}
   .ba{grid-template-columns:1fr}
   .ba img{height:280px}
   .trust{grid-template-columns:1fr}
   .brand span{display:none}
+}
+
+/* Header en móvil: dos filas — fila 1 logo + WhatsApp, fila 2 menú completo visible en una línea, sin hamburguesa */
+@media (max-width:860px){
+  .nav{flex-wrap:wrap;row-gap:6px}
+  .nav-links{order:3;flex:1 1 100%;display:flex;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{flex:1 1 0;text-align:center;white-space:nowrap;font-size:.85rem;padding:11px 4px}
+  section[id]{scroll-margin-top:126px}
 }
 
 /* ===== Blog (único agregado sobre la página activa) ===== */
