@@ -87,7 +87,7 @@
       { "@type": "Question", "name": "¿Con qué frecuencia se recomienda el servicio?", "acceptedAnswer": { "@type": "Answer", "text": "Para plaga persistente, segundo servicio entre 7 y 15 días. Para prevención, aplicación trimestral." } },
       { "@type": "Question", "name": "¿El servicio es apto para hogares con bebés o embarazadas?", "acceptedAnswer": { "@type": "Answer", "text": "Por precaución, el servicio NO se aplica de forma rutinaria en hogares con mujeres embarazadas, en lactancia o con bebés. Consúltanos antes de agendar." } },
       { "@type": "Question", "name": "¿Tienen garantía?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Todos los servicios incluyen garantía por escrito." } },
-      { "@type": "Question", "name": "¿Qué plagas tratan?", "acceptedAnswer": { "@type": "Answer", "text": "Cucarachas, chinches, hormigas, alacranes, arañas, mosquitos, moscas, pulgas, garrapatas, pescadito de plata y grillos." } },
+      { "@type": "Question", "name": "¿Qué plagas tratan?", "acceptedAnswer": { "@type": "Answer", "text": "Cucarachas, chinches, hormigas, alacranes, arañas, mosquitos, moscas, pulgas, garrapatas, pescadito de plata, grillos, piojos, tijerillas, termitas, cienpiés, avispas y escarabajos barrenadores de madera." } },
       { "@type": "Question", "name": "¿Atienden fuera de Ciudad Juárez?", "acceptedAnswer": { "@type": "Answer", "text": "Atendemos Ciudad Juárez y área metropolitana." } }
     ]
   }
@@ -376,15 +376,6 @@
     .contact-split { display: grid; grid-template-columns: 1.05fr .95fr; gap: 36px; margin-top: 40px; align-items: start }
     .map-box { border-radius: 20px; overflow: hidden; border: 1px solid var(--color-border); min-height: 430px; box-shadow: var(--shadow-card) }
     .map-box iframe { width: 100%; height: 100%; min-height: 430px; border: 0 }
-    .form-card { background: var(--color-bg-2); border: 1px solid var(--color-border); border-radius: 22px; padding: 32px; box-shadow: var(--shadow-card) }
-    .steps-prog { display: flex; align-items: center; margin-bottom: 26px }
-    .steps-prog .sdot { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; font-size: .7rem; color: var(--color-muted); font-weight: 700 }
-    .steps-prog .sdot .c { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--color-bg-3); border: 2px solid var(--color-border); color: var(--color-muted); font-family: var(--font-heading); font-weight: 800; margin-bottom: 6px; transition: .3s; z-index: 1 }
-    .steps-prog .sdot.active .c, .steps-prog .sdot.done .c { background: var(--color-primary); border-color: var(--color-primary); color: #0a0e1a }
-    .steps-prog .bar { height: 2px; flex: 1; background: var(--color-border); margin-bottom: 24px }
-    .steps-prog .bar.done { background: var(--color-primary) }
-    .fstep { display: none }
-    .fstep.active { display: block; animation: pageIn .35s ease both }
     .field { margin-bottom: 16px }
     .field label { display: block; font-size: .82rem; font-weight: 700; margin-bottom: 6px }
     .field input, .field select, .field textarea { width: 100%; padding: 13px 15px; border-radius: 12px; border: 1.5px solid var(--color-border); background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-size: .92rem; transition: .2s }
@@ -425,27 +416,9 @@
     #toTop { position: fixed; bottom: 96px; right: 30px; z-index: 880; width: 48px; height: 48px; border-radius: 50%; background: var(--color-bg-3); border: 1px solid var(--color-border); color: var(--color-text); font-size: 1rem; cursor: pointer; display: grid; place-items: center; opacity: 0; visibility: hidden; transform: translateY(12px); transition: .3s }
     #toTop.show { opacity: 1; visibility: visible; transform: none }
     #toTop:hover { background: var(--color-primary); color: #0a0e1a }
-    #chatToggle { position: fixed; bottom: 24px; left: 24px; z-index: 900; width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer; background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); color: #0a0e1a; font-size: 1.5rem; box-shadow: 0 8px 28px -4px rgba(245,166,35,.6); display: grid; place-items: center; transition: transform .25s }
-    #chatToggle:hover { transform: scale(1.08) }
-    #chatbot { position: fixed; bottom: 96px; left: 24px; z-index: 950; width: 360px; max-width: calc(100vw - 32px); height: 540px; max-height: calc(100vh - 130px); background: var(--color-bg-2); border: 1px solid var(--color-border); border-radius: 22px; box-shadow: 0 30px 70px -10px rgba(0,0,0,.6); display: flex; flex-direction: column; overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(20px) scale(.96); transform-origin: bottom left; transition: .3s }
-    #chatbot.open { opacity: 1; visibility: visible; transform: none }
-    .cb-head { background: linear-gradient(120deg, #11183a, #0a0e1a); padding: 16px 18px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--color-border) }
-    .cb-head .av { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--color-primary), var(--color-secondary)); display: grid; place-items: center; font-size: 1.2rem; color: #0a0e1a }
-    .cb-head b { font-family: var(--font-heading); color: #fff; font-size: 1.02rem; display: block }
-    .cb-head span { font-size: .74rem; color: var(--color-accent); display: flex; align-items: center; gap: 5px }
-    .cb-head span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent) }
-    .cb-head .x { margin-left: auto; background: none; border: none; color: #94a1c2; font-size: 1.2rem; cursor: pointer }
-    .cb-body { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px }
     .msg { max-width: 84%; padding: 11px 15px; border-radius: 16px; font-size: .88rem; line-height: 1.55 }
     .msg.bot { background: var(--color-bg-3); border: 1px solid var(--color-border); border-bottom-left-radius: 5px; align-self: flex-start }
     .msg.user { background: linear-gradient(120deg, var(--color-primary), var(--color-secondary)); color: #0a0e1a; border-bottom-right-radius: 5px; align-self: flex-end; font-weight: 600 }
-    .cb-quick { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 12px }
-    .cb-quick button { font-family: var(--font-body); font-size: .78rem; font-weight: 700; padding: 8px 13px; border-radius: 50px; border: 1.5px solid var(--color-border); background: var(--glass); color: var(--color-text); cursor: pointer; transition: .2s }
-    .cb-quick button:hover { border-color: var(--color-primary); color: var(--color-primary) }
-    .cb-input { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--color-border); background: var(--color-bg) }
-    .cb-input input { flex: 1; padding: 11px 14px; border-radius: 50px; border: 1.5px solid var(--color-border); background: var(--color-bg-2); color: var(--color-text); font-family: var(--font-body); font-size: .88rem }
-    .cb-input input:focus { outline: none; border-color: var(--color-primary) }
-    .cb-input button { width: 42px; height: 42px; border-radius: 50%; border: none; background: var(--color-primary); color: #0a0e1a; cursor: pointer; font-size: 1rem; flex-shrink: 0 }
     @media(max-width:980px) {
       .hero-grid { text-align: center }
       .hero-art { display: none }
@@ -471,7 +444,6 @@
       .hero-grid { flex-direction: column-reverse; text-align: center }
       .hero-art { display: none }
       .float-card { display: none }
-      #chatbot { width: calc(100vw - 32px); left: 16px; bottom: 84px; height: calc(100vh - 160px) }
     }
     @media(max-width:480px) {
       #hero { padding: 88px 0 100px }
@@ -495,6 +467,29 @@
   gtag('js', new Date());
   gtag('config', 'G-2HTS5QL91D');
 </script>
+
+<style>
+.plan.flipcard { background: transparent; border: none; padding: 0; perspective: 1400px }
+.plan.flipcard:hover { transform: none; box-shadow: none }
+.flip-inner { position: relative; display: grid; height: 100%; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.2,.7,.3,1) }
+.plan.flipped .flip-inner { transform: rotateY(180deg) }
+.flip-face { grid-area: 1 / 1; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--color-bg-2); border: 1.5px solid var(--color-border); border-radius: 22px; padding: 34px 28px; display: flex; flex-direction: column; text-align: center }
+.flip-face.feat { border-color: var(--color-primary); background: linear-gradient(180deg, rgba(245,166,35,.1), var(--color-bg-2)) }
+.flip-back { transform: rotateY(180deg) }
+.flip-face .card-actions { margin-top: auto; display: flex; flex-direction: column; gap: 10px }
+.flip-btn { padding: 9px 14px; font-size: .8rem }
+.pest-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0 20px }
+.pest-chips span { border: 1px solid var(--color-border); background: rgba(255,255,255,.04); border-radius: 999px; padding: 6px 13px; font-size: .8rem; color: var(--color-text) }
+</style>
+
+<style>
+.app-line { white-space: nowrap }
+.app-sub { display: block; color: var(--color-muted); font-size: .8rem; margin-top: 2px }
+</style>
+
+<style>
+.contact-split { grid-template-columns: 1fr }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar al contenido principal</a>
@@ -653,7 +648,7 @@
               <h1 class="h-title">Una empresa <span class="g">local</span> que cuida tu hogar</h1>
               <p class="lead">En Fumiclean Juárez nacimos con una misión clara: ofrecer control de plagas profesional, honesto y accesible para las familias y negocios de Ciudad Juárez. Conocemos las plagas del desierto y sabemos cómo combatirlas de forma segura.</p>
             </div>
-            <div class="img"><img src="img/tecnico.png" alt="Técnico profesional de Fumiclean Juárez" width="640" height="800" loading="lazy"></div>
+            <div class="img"><img src="img/tecnico.webp" alt="Técnico profesional de Fumiclean Juárez" width="640" height="800" loading="lazy"></div>
           </div>
         </div>
       </section>
@@ -756,82 +751,111 @@
           <h2 class="h-title">¿Ya tienes la <span class="g">plaga presente?</span></h2>
           <p class="lead">Tratamiento profesional por etapas. El número de servicios depende del nivel de infestación y condiciones del inmueble.</p>
           <div class="plans">
-            <div class="plan feat">
-              <span class="pop">⭐ Alta demanda</span>
-              <h3>🪳 Cucarachas</h3>
-              <div class="for">Control integral · 2 o 3 servicios</div>
-              <span class="rec">Según nivel de infestación</span>
-              <div class="stages">
-                <div class="stage"><b>1. Control inicial</b> <span>$1,000 MXN</span></div>
-                <div class="stage"><b>2. Nuevas eclosiones</b> <span>$600 MXN</span></div>
-                <div class="stage"><b>3. Refuerzo y verificación</b> <span>$600 MXN</span></div>
-              </div>
-              <ul>
+          <div class="plan flipcard">
+            <div class="flip-inner">
+              <div class="flip-face feat">
+                <span class="pop">⭐ Empieza tu tratamiento</span>
+                <h3>1er servicio</h3>
+                <div class="for">Precio por tamaño de casa</div>
+                <span class="rec">Inicio del tratamiento</span>
+                <div class="stages">
+                <div class="stage"><b>2 recámaras</b> <span>$1,000 MXN</span></div>
+                <div class="stage"><b>3 a 4 recámaras</b> <span>$1,200 MXN</span></div>
+                <div class="stage"><b>Casa extra grande</b> <span>$1,400 MXN</span></div>
+                </div>
+                <ul>
                 <li><i class="fa-solid fa-check"></i> Inspección profesional</li>
-                <li><i class="fa-solid fa-check"></i> Productos profesionales</li>
-                <li><i class="fa-solid fa-check"></i> Interrupción del ciclo reproductivo</li>
-              </ul>
-              <p class="guarantee-note">Garantía de satisfacción al completar los servicios recomendados.</p>
-              <a class="btn btn-primary" href="https://wa.me/526563859489?text=Hola!%20Me%20interesa%20el%20tratamiento%20para%20Cucarachas" target="_blank" rel="noopener">Solicitar servicio</a>
-            </div>
-            <div class="plan">
-              <h3>🐜 Hormigas</h3>
-              <div class="for">Control integral · 1 o 2 servicios</div>
-              <span class="rec">Según actividad</span>
-              <div class="stages">
-                <div class="stage"><b>1. Control inicial</b> <span>$1,000 MXN</span></div>
-                <div class="stage"><b>2. Refuerzo y verificación</b> <span>$600 MXN</span></div>
+                <li><i class="fa-solid fa-check"></i> Control completo del tratamiento</li>
+                <li><i class="fa-solid fa-check"></i> Aplicación perimetral completa</li>
+                <li><i class="fa-solid fa-check"></i> Reporte de servicio</li>
+                <li><i class="fa-solid fa-check"></i> Recomendaciones</li>
+                </ul>
+                <p class="guarantee-note">Garantía por escrito al completar los servicios recomendados por el técnico.</p>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-ghost flip-btn" data-flip>Tipo de plagas tratadas</button>
+                  <a class="btn btn-primary" href="https://wa.me/526563859489?text=Hola!%20Me%20interesa%20el%20primer%20servicio%20de%20control%20de%20plagas" target="_blank" rel="noopener">Solicitar servicio</a>
+                </div>
               </div>
-              <ul>
-                <li><i class="fa-solid fa-check"></i> Aplicación perimetral exterior</li>
-                <li><i class="fa-solid fa-check"></i> Productos profesionales</li>
-                <li><i class="fa-solid fa-check"></i> Control de senderos activos</li>
-              </ul>
-              <p class="guarantee-note">Garantía de satisfacción al completar los servicios recomendados.</p>
-              <a class="btn btn-ghost" href="https://wa.me/526563859489?text=Hola!%20Me%20interesa%20el%20tratamiento%20para%20Hormigas" target="_blank" rel="noopener">Solicitar servicio</a>
-            </div>
-            <div class="plan">
-              <h3>🛏️ Chinches de cama</h3>
-              <div class="for">Control integral · 2 o 3 servicios</div>
-              <span class="rec">Según nivel de infestación</span>
-              <div class="stages">
-                <div class="stage"><b>1. Control inicial</b> <span>$1,000 MXN</span></div>
-                <div class="stage"><b>2. Nuevas eclosiones</b> <span>$600 MXN</span></div>
-                <div class="stage"><b>3. Refuerzo y verificación</b> <span>$600 MXN</span></div>
+              <div class="flip-face flip-back">
+                <h3>Plagas que tratamos</h3>
+                <div class="pest-chips"><span>Cucarachas</span><span>Chinches de cama</span><span>Hormigas</span><span>Alacranes</span><span>Arañas</span><span>Garrapatas</span><span>Pulgas</span><span>Moscas</span><span>Mosquitos</span><span>Grillos</span><span>Pescadito de plata</span><span>Piojos</span><span>Tijerillas</span><span>Termitas</span><span>Cienpiés</span><span>Avispas</span><span>Escarabajos barrenadores de madera</span></div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-ghost flip-btn" data-flip>Volver</button>
+                </div>
               </div>
-              <ul>
-                <li><i class="fa-solid fa-check"></i> Aplicación especializada</li>
-                <li><i class="fa-solid fa-check"></i> Productos profesionales</li>
-                <li><i class="fa-solid fa-check"></i> Interrupción del ciclo</li>
-              </ul>
-              <p class="guarantee-note">Garantía de satisfacción al completar los servicios recomendados.</p>
-              <a class="btn btn-ghost" href="https://wa.me/526563859489?text=Hola!%20Me%20interesa%20el%20tratamiento%20para%20Chinches" target="_blank" rel="noopener">Solicitar servicio</a>
-            </div>
-            <div class="plan">
-              <h3>🕷️ Garrapatas</h3>
-              <div class="for">Control integral · 2 o 3 servicios</div>
-              <span class="rec">Según nivel de infestación</span>
-              <div class="stages">
-                <div class="stage"><b>1. Control inicial</b> <span>$1,000 MXN</span></div>
-                <div class="stage"><b>2. Nuevas eclosiones</b> <span>$600 MXN</span></div>
-                <div class="stage"><b>3. Refuerzo y verificación</b> <span>$600 MXN</span></div>
-              </div>
-              <ul>
-                <li><i class="fa-solid fa-check"></i> Aplicación especializada</li>
-                <li><i class="fa-solid fa-check"></i> Productos profesionales</li>
-                <li><i class="fa-solid fa-check"></i> Prevención de reinfestación</li>
-              </ul>
-              <p class="guarantee-note">Garantía de satisfacción al completar los servicios recomendados.</p>
-              <a class="btn btn-ghost" href="https://wa.me/526563859489?text=Hola!%20Me%20interesa%20el%20tratamiento%20para%20Garrapatas" target="_blank" rel="noopener">Solicitar servicio</a>
-            </div>
-            <div class="plan">
-              <h3>🔎 Otras plagas</h3>
-              <div class="for">Atención según el caso</div>
-              
-              <a class="btn btn-ghost" href="https://wa.me/526563859489?text=Hola!%20Tengo%20problema%20con%20otra%20plaga" target="_blank" rel="noopener">Contáctanos</a>
             </div>
           </div>
-          <p style="font-size:.8rem;color:var(--color-muted);margin-top:8px">El número de servicios y su costo final dependen del nivel de infestación y condiciones encontradas.</p>
+          <div class="plan flipcard">
+            <div class="flip-inner">
+              <div class="flip-face">
+                
+                <h3>2do servicio</h3>
+                <div class="for">Precio por tamaño de casa</div>
+                <span class="rec">Refuerzo</span>
+                <div class="stages">
+                <div class="stage"><b>2 recámaras</b> <span>$600 MXN</span></div>
+                <div class="stage"><b>3 a 4 recámaras</b> <span>$800 MXN</span></div>
+                <div class="stage"><b>Casa extra grande</b> <span>$1,000 MXN</span></div>
+                </div>
+                <ul>
+                <li><i class="fa-solid fa-check"></i> Inspección profesional</li>
+                <li><i class="fa-solid fa-check"></i> Control de nuevas eclosiones</li>
+                <li><i class="fa-solid fa-check"></i> Aplicación zona crítica</li>
+                <li><i class="fa-solid fa-check"></i> Reporte de servicio</li>
+                <li><i class="fa-solid fa-check"></i> Recomendaciones</li>
+                </ul>
+                <p class="guarantee-note">Garantía por escrito al completar los servicios recomendados por el técnico.</p>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-ghost flip-btn" data-flip>Tipo de plagas tratadas</button>
+                  <a class="btn btn-ghost" href="https://wa.me/526563859489?text=Hola!%20Me%20interesa%20el%20segundo%20servicio%20de%20control%20de%20plagas" target="_blank" rel="noopener">Solicitar servicio</a>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <h3>Plagas que tratamos</h3>
+                <div class="pest-chips"><span>Cucarachas</span><span>Chinches de cama</span><span>Hormigas</span><span>Alacranes</span><span>Arañas</span><span>Garrapatas</span><span>Pulgas</span><span>Moscas</span><span>Mosquitos</span><span>Grillos</span><span>Pescadito de plata</span><span>Piojos</span><span>Tijerillas</span><span>Termitas</span><span>Cienpiés</span><span>Avispas</span><span>Escarabajos barrenadores de madera</span></div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-ghost flip-btn" data-flip>Volver</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="plan flipcard">
+            <div class="flip-inner">
+              <div class="flip-face">
+                
+                <h3>3er servicio</h3>
+                <div class="for">Precio por tamaño de casa</div>
+                <span class="rec">Cierre del tratamiento</span>
+                <div class="stages">
+                <div class="stage"><b>2 recámaras</b> <span>$600 MXN</span></div>
+                <div class="stage"><b>3 a 4 recámaras</b> <span>$800 MXN</span></div>
+                <div class="stage"><b>Casa extra grande</b> <span>$1,000 MXN</span></div>
+                </div>
+                <ul>
+                <li><i class="fa-solid fa-check"></i> Inspección profesional</li>
+                <li><i class="fa-solid fa-check"></i> Refuerzo y verificación final</li>
+                <li><i class="fa-solid fa-check"></i> Aplicación zona crítica</li>
+                <li><i class="fa-solid fa-check"></i> Reporte de servicio</li>
+                <li><i class="fa-solid fa-check"></i> Recomendaciones</li>
+                </ul>
+                <p class="guarantee-note">Garantía por escrito al completar los servicios recomendados por el técnico.</p>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-ghost flip-btn" data-flip>Tipo de plagas tratadas</button>
+                  <a class="btn btn-ghost" href="https://wa.me/526563859489?text=Hola!%20Me%20interesa%20el%20tercer%20servicio%20de%20control%20de%20plagas" target="_blank" rel="noopener">Solicitar servicio</a>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <h3>Plagas que tratamos</h3>
+                <div class="pest-chips"><span>Cucarachas</span><span>Chinches de cama</span><span>Hormigas</span><span>Alacranes</span><span>Arañas</span><span>Garrapatas</span><span>Pulgas</span><span>Moscas</span><span>Mosquitos</span><span>Grillos</span><span>Pescadito de plata</span><span>Piojos</span><span>Tijerillas</span><span>Termitas</span><span>Cienpiés</span><span>Avispas</span><span>Escarabajos barrenadores de madera</span></div>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-ghost flip-btn" data-flip>Volver</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:.8rem;color:var(--color-muted);margin-top:8px">Cada servicio se aplica con una separación de 15 días entre uno y otro. El número de servicios y su costo final dependen del nivel de infestación y condiciones encontradas.</p>
+          <p style="font-size:.8rem;color:var(--color-muted);margin-top:8px">¿Tienes otra plaga? Este mismo esquema de precios aplica. Contáctanos por WhatsApp y revisamos tu caso.</p>
         </div>
       </section>
 
@@ -868,11 +892,25 @@
                 <button data-cat="chinches">Chinches</button>
                 <button data-cat="alacranes">Alacranes</button>
                 <button data-cat="prevencion">Prevención</button>
+                <button data-cat="hormigas">Hormigas</button>
+                <button data-cat="aranas">Arañas</button>
+                <button data-cat="garrapatas">Garrapatas</button>
+                <button data-cat="pulgas">Pulgas</button>
+                <button data-cat="moscas">Moscas</button>
+                <button data-cat="mosquitos">Mosquitos</button>
+                <button data-cat="grillos">Grillos</button>
+                <button data-cat="pescadito">Pescadito de plata</button>
+                <button data-cat="piojos">Piojos</button>
+                <button data-cat="tijerillas">Tijerillas</button>
+                <button data-cat="termitas">Termitas</button>
+                <button data-cat="cienpies">Cienpiés</button>
+                <button data-cat="avispas">Avispas</button>
+                <button data-cat="escarabajos">Escarabajos</button>
               </div>
 
               <div class="blog-grid" id="blogGrid">
                 <article class="post" data-cat="cucarachas prevencion" data-post="1">
-                  <div class="thumb" style="background:linear-gradient(135deg,#f5a623,#14255a)"><img src="img/blog-cucarachas.png" alt="Cucarachas en la cocina"><span class="cat">Cucarachas</span></div>
+                  <div class="thumb" style="background:linear-gradient(135deg,#f5a623,#14255a)"><img src="img/blog-cucarachas.jpg" alt="Cucarachas en la cocina"><span class="cat">Cucarachas</span></div>
                   <div class="pbody">
                     <h3>Cómo prevenir cucarachas en tu cocina: guía</h3>
                     <p class="excerpt">Las cucarachas son la plaga más común en Ciudad Juárez. Aprende dónde se esconden y cómo cortar su ciclo reproductivo desde la raíz.</p>
@@ -881,7 +919,7 @@
                 </article>
 
                 <article class="post" data-cat="chinches" data-post="2">
-                  <div class="thumb" style="background:linear-gradient(135deg,#c47d0a,#14255a)"><img src="img/blog-chinches.png" alt="Chinches de cama en un colchón"><span class="cat">Chinches</span></div>
+                  <div class="thumb" style="background:linear-gradient(135deg,#c47d0a,#14255a)"><img src="img/blog-chinches.jpg" alt="Chinches de cama en un colchón"><span class="cat">Chinches</span></div>
                   <div class="pbody">
                     <h3>Chinches de cama en Ciudad Juárez: señales y soluciones</h3>
                     <p class="excerpt">¿Picaduras al despertar? Descubre las 5 señales que confirman infestación de chinches y por qué necesitas tratamiento profesional.</p>
@@ -890,7 +928,7 @@
                 </article>
 
                 <article class="post" data-cat="alacranes" data-post="3">
-                  <div class="thumb" style="background:linear-gradient(135deg,#8b6914,#14255a)"><img src="img/blog-alacranes.png" alt="Alacrán en el patio de una casa"><span class="cat">Alacranes</span></div>
+                  <div class="thumb" style="background:linear-gradient(135deg,#8b6914,#14255a)"><img src="img/blog-alacranes.jpg" alt="Alacrán en el patio de una casa"><span class="cat">Alacranes</span></div>
                   <div class="pbody">
                     <h3>Alacranes en el desierto: cómo proteger tu hogar</h3>
                     <p class="excerpt">En Chihuahua conviven varias especies de alacranes. Te explicamos cómo reducir el riesgo en casa y por qué el control profesional es clave.</p>
@@ -899,10 +937,137 @@
                 </article>
 
                 <article class="post" data-cat="prevencion" data-post="4">
-                  <div class="thumb" style="background:linear-gradient(135deg,#f5a623,#0a0e1a)"><span class="cat">Prevención</span></div>
+                  <div class="thumb" style="background:linear-gradient(135deg,#f5a623,#0a0e1a)"><img src="img/blog-prevencion.jpg" alt="Hogar limpio y ordenado"><span class="cat">Prevención</span></div>
                   <div class="pbody">
                     <h3>7 hábitos diarios que mantienen tu casa libre de plagas</h3>
                     <p class="excerpt">Pequeños cambios en la rutina reducen hasta 80% el riesgo de infestación. Te compartimos los 7 más efectivos.</p>
+                    <div class="pmeta"><span>Fumiclean Juárez</span><span class="read">Leer más →</span></div>
+                  </div>
+                </article>
+
+
+                <article class="post" data-cat="hormigas" data-post="5">
+                  <div class="thumb" style="background:linear-gradient(135deg,#f5a623,#14255a)"><img src="img/blog-hormigas.jpg" alt="Hormigas en fila en una cocina"><span class="cat">Hormigas</span></div>
+                  <div class="pbody">
+                    <h3>Hormigas en casa: por qué vuelven y cómo detenerlas</h3>
+                    <p class="excerpt">Una fila de hormigas en la cocina rara vez es un problema de un día. Descubre qué las atrae y cómo se elimina la colonia completa.</p>
+                    <div class="pmeta"><span>Fumiclean Juárez</span><span class="read">Leer más →</span></div>
+                  </div>
+                </article>
+
+                <article class="post" data-cat="aranas" data-post="6">
+                  <div class="thumb" style="background:linear-gradient(135deg,#c47d0a,#14255a)"><img src="img/blog-aranas.jpg" alt="Araña en la esquina de una pared"><span class="cat">Arañas</span></div>
+                  <div class="pbody">
+                    <h3>Arañas en casa: cuándo preocuparte y cómo prevenirlas</h3>
+                    <p class="excerpt">Las arañas buscan rincones tranquilos y alimento. Aprende a distinguir las situaciones de riesgo y a reducir los escondites dentro de tu casa.</p>
+                    <div class="pmeta"><span>Fumiclean Juárez</span><span class="read">Leer más →</span></div>
+                  </div>
+                </article>
+
+                <article class="post" data-cat="garrapatas" data-post="7">
+                  <div class="thumb" style="background:linear-gradient(135deg,#8b6914,#14255a)"><img src="img/blog-garrapatas.jpg" alt="Garrapatas en el patio de una casa"><span class="cat">Garrapatas</span></div>
+                  <div class="pbody">
+                    <h3>Garrapatas en el patio: riesgo para tu familia y tus mascotas</h3>
+                    <p class="excerpt">En el clima de Juárez las garrapatas se activan con el calor. Conoce las señales en tu patio y cómo proteger a tus mascotas.</p>
+                    <div class="pmeta"><span>Fumiclean Juárez</span><span class="read">Leer más →</span></div>
+                  </div>
+                </article>
+
+                <article class="post" data-cat="pulgas" data-post="8">
+                  <div class="thumb" style="background:linear-gradient(135deg,#f5a623,#0a0e1a)"><img src="img/blog-pulgas.jpg" alt="Pulgas sobre una alfombra"><span class="cat">Pulgas</span></div>
+                  <div class="pbody">
+                    <h3>Pulgas en casa: señales, ciclo de vida y control</h3>
+                    <p class="excerpt">Comezón en los tobillos y mascotas que se rascan sin parar. Las pulgas se reproducen en alfombras y tapetes; así se corta su ciclo.</p>
+                    <div class="pmeta"><span>Fumiclean Juárez</span><span class="read">Leer más →</span></div>
+                  </div>
+                </article>
+
+                <article class="post" data-cat="moscas" data-post="9">
+                  <div class="thumb" style="background:linear-gradient(135deg,#f5a623,#14255a)"><img src="img/blog-moscas.jpg" alt="Moscas sobre una mesa de cocina"><span class="cat">Moscas</span></div>
+                  <div class="pbody">
+                    <h3>Moscas en la cocina: causas y cómo mantenerlas fuera</h3>
+                    <p class="excerpt">Las moscas contaminan alimentos y se multiplican rápido. Revisa las causas más comunes en casa y los hábitos que las alejan.</p>
+                    <div class="pmeta"><span>Fumiclean Juárez</span><span class="read">Leer más →</span></div>
+                  </div>
+                </article>
+
+                <article class="post" data-cat="mosquitos" data-post="10">
+                  <div class="thumb" style="background:linear-gradient(135deg,#c47d0a,#14255a)"><img src="img/blog-mosquitos.jpg" alt="Mosquito posado en una pared"><span class="cat">Mosquitos</span></div>
+                  <div class="pbody">
+                    <h3>Mosquitos en temporada de lluvias: cómo proteger tu casa</h3>
+                    <p class="excerpt">El agua estancada es el criadero perfecto. Aprende a eliminarla y a reducir los mosquitos dentro y fuera de tu hogar.</p>
+                    <div class="pmeta"><span>Fumiclean Juárez</span><span class="read">Leer más →</span></div>
+                  </div>
+                </article>
+
+                <article class="post" data-cat="grillos" data-post="11">
+                  <div class="thumb" style="background:linear-gradient(135deg,#8b6914,#14255a)"><img src="img/blog-grillos.jpg" alt="Grillo junto a la puerta de un patio"><span class="cat">Grillos</span></div>
+                  <div class="pbody">
+                    <h3>Grillos en casa: por qué entran y cómo evitarlos</h3>
+                    <p class="excerpt">Su canto nocturno delata su presencia. Los grillos buscan refugio y humedad; te decimos cómo cerrarles el paso.</p>
+                    <div class="pmeta"><span>Fumiclean Juárez</span><span class="read">Leer más →</span></div>
+                  </div>
+                </article>
+
+                <article class="post" data-cat="pescadito" data-post="12">
+                  <div class="thumb" style="background:linear-gradient(135deg,#f5a623,#0a0e1a)"><img src="img/blog-pescadito.jpg" alt="Pescadito de plata en el azulejo de un baño"><span class="cat">Pescadito de plata</span></div>
+                  <div class="pbody">
+                    <h3>Pescadito de plata: el insecto de los baños húmedos</h3>
+                    <p class="excerpt">Pequeño, plateado y amante de la humedad. Descubre dónde se esconde el pescadito de plata y cómo evitar que se instale.</p>
+                    <div class="pmeta"><span>Fumiclean Juárez</span><span class="read">Leer más →</span></div>
+                  </div>
+                </article>
+
+                <article class="post" data-cat="piojos" data-post="13">
+                  <div class="thumb" style="background:linear-gradient(135deg,#f5a623,#14255a)"><img src="img/blog-piojos.jpg" alt="Peine fino para piojos sobre una toalla"><span class="cat">Piojos</span></div>
+                  <div class="pbody">
+                    <h3>Piojos: cómo detectarlos y limpiar la casa a fondo</h3>
+                    <p class="excerpt">Además del tratamiento personal, la ropa de cama y los textiles del hogar necesitan atención. Guía práctica para cortar el contagio en casa.</p>
+                    <div class="pmeta"><span>Fumiclean Juárez</span><span class="read">Leer más →</span></div>
+                  </div>
+                </article>
+
+                <article class="post" data-cat="tijerillas" data-post="14">
+                  <div class="thumb" style="background:linear-gradient(135deg,#c47d0a,#14255a)"><img src="img/blog-tijerillas.jpg" alt="Tijerilla junto a una maceta"><span class="cat">Tijerillas</span></div>
+                  <div class="pbody">
+                    <h3>Tijerillas: por qué aparecen en zonas húmedas</h3>
+                    <p class="excerpt">Aparecen en baños, lavanderías y jardines con humedad. Conoce sus escondites y las medidas que reducen su presencia.</p>
+                    <div class="pmeta"><span>Fumiclean Juárez</span><span class="read">Leer más →</span></div>
+                  </div>
+                </article>
+
+                <article class="post" data-cat="termitas" data-post="15">
+                  <div class="thumb" style="background:linear-gradient(135deg,#8b6914,#14255a)"><img src="img/blog-termitas.jpg" alt="Termitas y daño en una pieza de madera"><span class="cat">Termitas</span></div>
+                  <div class="pbody">
+                    <h3>Termitas: señales de daño en la madera de tu casa</h3>
+                    <p class="excerpt">Trabajan en silencio dentro de puertas, marcos y muebles. Aprende a detectar a tiempo el daño antes de que sea mayor.</p>
+                    <div class="pmeta"><span>Fumiclean Juárez</span><span class="read">Leer más →</span></div>
+                  </div>
+                </article>
+
+                <article class="post" data-cat="cienpies" data-post="16">
+                  <div class="thumb" style="background:linear-gradient(135deg,#f5a623,#0a0e1a)"><img src="img/blog-cienpies.jpg" alt="Cienpiés en el piso de un baño"><span class="cat">Cienpiés</span></div>
+                  <div class="pbody">
+                    <h3>Cienpiés en casa: qué buscan y cómo prevenirlos</h3>
+                    <p class="excerpt">Salen de noche en busca de humedad y otros insectos. Revisa por qué entran a tu casa y cómo reducir sus refugios.</p>
+                    <div class="pmeta"><span>Fumiclean Juárez</span><span class="read">Leer más →</span></div>
+                  </div>
+                </article>
+
+                <article class="post" data-cat="avispas" data-post="17">
+                  <div class="thumb" style="background:linear-gradient(135deg,#f5a623,#14255a)"><img src="img/blog-avispas.jpg" alt="Nido de avispas bajo el techo de un patio"><span class="cat">Avispas</span></div>
+                  <div class="pbody">
+                    <h3>Avispas y nidos en casa: qué hacer sin ponerte en riesgo</h3>
+                    <p class="excerpt">Un nido bajo el techo o en el patio puede volverse peligroso. Aprende qué NO hacer y cuándo llamar a un profesional.</p>
+                    <div class="pmeta"><span>Fumiclean Juárez</span><span class="read">Leer más →</span></div>
+                  </div>
+                </article>
+
+                <article class="post" data-cat="escarabajos" data-post="18">
+                  <div class="thumb" style="background:linear-gradient(135deg,#c47d0a,#14255a)"><img src="img/blog-escarabajos.jpg" alt="Escarabajos barrenadores en una madera con orificios"><span class="cat">Escarabajos</span></div>
+                  <div class="pbody">
+                    <h3>Escarabajos barrenadores: el daño oculto en la madera</h3>
+                    <p class="excerpt">Orificios pequeños y aserrín fino son su firma. Detecta a tiempo a los barrenadores que debilitan muebles y estructuras de madera.</p>
                     <div class="pmeta"><span>Fumiclean Juárez</span><span class="read">Leer más →</span></div>
                   </div>
                 </article>
@@ -921,7 +1086,7 @@
               <div>
                 <h4>Temas</h4>
                 <div class="tagcloud">
-                  <span>Cucarachas</span><span>Chinches</span><span>Alacranes</span><span>Hormigas</span><span>Otras plagas</span><span>Prevención</span>
+                  <span>Cucarachas</span><span>Chinches</span><span>Alacranes</span><span>Hormigas</span><span>Arañas</span><span>Garrapatas</span><span>Pulgas</span><span>Moscas</span><span>Mosquitos</span><span>Grillos</span><span>Pescadito de plata</span><span>Piojos</span><span>Tijerillas</span><span>Termitas</span><span>Cienpiés</span><span>Avispas</span><span>Escarabajos barrenadores</span><span>Prevención</span>
                 </div>
               </div>
               <div class="side-cta">
@@ -958,81 +1123,7 @@
               <iframe title="Ubicación Fumiclean Juárez" src="https://www.google.com/maps?q=Ciudad+Ju%C3%A1rez,Chihuahua,M%C3%A9xico&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
 
-            <div class="form-card">
-              <h3 style="font-family:var(--font-heading);margin-bottom:20px;font-size:1.4rem">Agendar servicio</h3>
-
-              <div class="steps-prog" id="formSteps">
-                <div class="sdot active" data-step="1"><div class="c">1</div>Tus datos</div>
-                <div class="bar"></div>
-                <div class="sdot" data-step="2"><div class="c">2</div>Servicio</div>
-                <div class="bar"></div>
-                <div class="sdot" data-step="3"><div class="c">3</div>Fecha</div>
-              </div>
-
-              <form id="quoteForm" onsubmit="return submitQuote(event)">
-                <div class="fstep active" data-fstep="1">
-                  <div class="field"><label for="fName">Nombre completo *</label><input type="text" id="fName" required placeholder="Tu nombre" /></div>
-                  <div class="field"><label for="fPhone">Teléfono *</label><input type="tel" id="fPhone" required placeholder="656 000 0000" /></div>
-                  <div class="field"><label for="fAddr">Dirección del servicio</label><input type="text" id="fAddr" placeholder="Colonia, calle y número" /></div>
-                  <div class="form-nav">
-                    <span></span>
-                    <button type="button" class="btn btn-primary" onclick="goStep(2)">Siguiente <i class="fa-solid fa-arrow-right"></i></button>
-                  </div>
-                </div>
-
-                <div class="fstep" data-fstep="2">
-                  <div class="field">
-                    <label for="fService">Servicio de interés *</label>
-                    <select id="fService" required>
-                      <option value="">Selecciona un servicio</option>
-                      <option>Preventivo Convencional</option>
-                      <option>Preventivo Orgánico</option>
-                      <option>Cucarachas</option>
-                      <option>Hormigas</option>
-                      <option>Chinches de cama</option>
-                      <option>Garrapatas</option>
-                      <option>Otra plaga</option>
-                      <option>Negocio / Cotización personalizada</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label for="fNotes">¿Qué plaga has visto? / Notas</label>
-                    <textarea id="fNotes" placeholder="Ej. He visto cucarachas pequeñas en la cocina"></textarea>
-                  </div>
-                  <div class="form-nav">
-                    <button type="button" class="btn btn-ghost" onclick="goStep(1)"><i class="fa-solid fa-arrow-left"></i> Atrás</button>
-                    <button type="button" class="btn btn-primary" onclick="goStep(3)">Siguiente <i class="fa-solid fa-arrow-right"></i></button>
-                  </div>
-                </div>
-
-                <div class="fstep" data-fstep="3">
-                  <div class="resume" id="resumeBox"></div>
-                  <div class="field" style="margin-top:16px">
-                    <label for="fDate">Fecha preferida</label>
-                    <input type="date" id="fDate" />
-                  </div>
-                  <div class="field">
-                    <label for="fTime">Horario preferido</label>
-                    <select id="fTime">
-                      <option>Mañana (8am-12pm)</option>
-                      <option>Tarde (12pm-4pm)</option>
-                      <option>Fin de tarde (4pm-7pm)</option>
-                      <option>Indiferente</option>
-                    </select>
-                  </div>
-
-                  <label style="display:flex;gap:10px;align-items:flex-start;font-size:.82rem;color:var(--color-muted);margin-bottom:16px">
-                    <input type="checkbox" id="fPrivacy" required style="margin-top:3px;width:auto" />
-                    <span>Acepto el <a href="aviso-de-privacidad.html" target="_blank" style="color:var(--color-primary);text-decoration:underline">aviso de privacidad</a> y el tratamiento de mis datos para fines de contacto.</span>
-                  </label>
-
-                  <div class="form-nav">
-                    <button type="button" class="btn btn-ghost" onclick="goStep(2)"><i class="fa-solid fa-arrow-left"></i> Atrás</button>
-                    <button type="submit" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i> Enviar por WhatsApp</button>
-                  </div>
-                </div>
-              </form>
-            </div>
+            
           </div>
         </div>
       </section>
@@ -1046,7 +1137,7 @@
             <div class="faq-item"><button class="faq-q" aria-expanded="false">¿Con qué frecuencia se recomienda el servicio? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Para plaga persistente, segundo servicio entre 7 y 15 días. Para prevención, aplicación trimestral.</p></div></div>
             <div class="faq-item"><button class="faq-q" aria-expanded="false">¿El servicio es apto para hogares con bebés o embarazadas? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Por precaución, el servicio NO se aplica de forma rutinaria en hogares con mujeres embarazadas, en lactancia o con bebés. Consúltanos antes de agendar.</p></div></div>
             <div class="faq-item"><button class="faq-q" aria-expanded="false">¿Tienen garantía? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Sí. Todos los servicios incluyen garantía por escrito.</p></div></div>
-            <div class="faq-item"><button class="faq-q" aria-expanded="false">¿Qué plagas tratan? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Cucarachas, chinches, hormigas, alacranes, arañas, mosquitos, moscas, pulgas, garrapatas, pescadito de plata y grillos.</p></div></div>
+            <div class="faq-item"><button class="faq-q" aria-expanded="false">¿Qué plagas tratan? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Cucarachas, chinches, hormigas, alacranes, arañas, mosquitos, moscas, pulgas, garrapatas, pescadito de plata, grillos, piojos, tijerillas, termitas, cienpiés, avispas y escarabajos barrenadores de madera.</p></div></div>
             <div class="faq-item"><button class="faq-q" aria-expanded="false">¿Atienden fuera de Ciudad Juárez? <i class="fa-solid fa-chevron-down"></i></button><div class="faq-a"><p>Atendemos Ciudad Juárez y área metropolitana. Para zonas alejadas consúltanos disponibilidad.</p></div></div>
           </div>
         </div>
@@ -1111,28 +1202,9 @@
     <a class="wa-btn" href="https://wa.me/526563859489?text=Hola!%20Quiero%20cotizar%20una%20fumigaci%C3%B3n" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
   </div>
   <button id="toTop" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up"></i></button>
-  <button id="chatToggle" aria-label="Abrir chat"><i class="fa-solid fa-comments"></i></button>
+  
 
-  <div id="chatbot" role="dialog" aria-label="Chat Fumiclean">
-    <div class="cb-head">
-      <div class="av"><i class="fa-solid fa-headset"></i></div>
-      <div><b>Asistente Fumiclean</b><span>En línea</span></div>
-      <button class="x" id="chatClose" aria-label="Cerrar chat">✕</button>
-    </div>
-    <div class="cb-body" id="cbBody">
-      <div class="msg bot">¡Hola! 👋 Soy el asistente de Fumiclean Juárez. ¿En qué te puedo ayudar? Puedes preguntarme por <b>precios</b>, <b>servicios</b> o <b>agendar</b>.</div>
-    </div>
-    <div class="cb-quick">
-      <button data-quick="precios">Ver precios</button>
-      <button data-quick="cucarachas">Cucarachas</button>
-      <button data-quick="agendar">Agendar</button>
-      <button data-quick="horario">Horario</button>
-    </div>
-    <div class="cb-input">
-      <input type="text" id="cbInput" placeholder="Escribe tu pregunta..." aria-label="Mensaje" />
-      <button id="cbSend" aria-label="Enviar"><i class="fa-solid fa-paper-plane"></i></button>
-    </div>
-  </div>
+  
 
   <div class="modal" id="postModal">
     <div class="modal-box">
@@ -1195,7 +1267,7 @@
     if (location.hash) navigateTo(location.hash.slice(1));
 
     const tw = document.getElementById('typewriter');
-    const twWords = ['cucarachas', 'hormigas', 'chinches', 'alacranes', 'arañas', 'garrapatas'];
+    const twWords = ['cucarachas', 'chinches', 'hormigas', 'alacranes', 'arañas', 'garrapatas', 'pulgas', 'moscas', 'mosquitos', 'grillos', 'pescadito de plata', 'piojos', 'tijerillas', 'termitas', 'cienpiés', 'avispas', 'escarabajos barrenadores de madera'];
     let twIdx = 0, twChar = 0, twDeleting = false;
     function typeLoop() {
       const word = twWords[twIdx];
@@ -1260,42 +1332,6 @@
       });
     });
 
-    let currentStep = 1;
-    function goStep(n) {
-      if (n === 2 && (!document.getElementById('fName').value || !document.getElementById('fPhone').value)) {
-        alert('Por favor completa tu nombre y teléfono'); return;
-      }
-      if (n === 3) {
-        if (!document.getElementById('fService').value) { alert('Selecciona un servicio'); return }
-        const r = document.getElementById('resumeBox');
-        r.innerHTML = `
-          <div><span>Nombre</span><span>${document.getElementById('fName').value}</span></div>
-          <div><span>Teléfono</span><span>${document.getElementById('fPhone').value}</span></div>
-          <div><span>Servicio</span><span>${document.getElementById('fService').value}</span></div>
-        `;
-      }
-      currentStep = n;
-      document.querySelectorAll('.fstep').forEach(el => el.classList.toggle('active', el.dataset.fstep == n));
-      document.querySelectorAll('.sdot').forEach((el, i) => {
-        el.classList.toggle('active', i + 1 === n);
-        el.classList.toggle('done', i + 1 < n);
-      });
-    }
-    function submitQuote(e) {
-      e.preventDefault();
-      if (!document.getElementById('fPrivacy').checked) { alert('Debes aceptar el aviso de privacidad'); return false }
-      const name = document.getElementById('fName').value;
-      const phone = document.getElementById('fPhone').value;
-      const addr = document.getElementById('fAddr').value;
-      const service = document.getElementById('fService').value;
-      const notes = document.getElementById('fNotes').value;
-      const date = document.getElementById('fDate').value;
-      const time = document.getElementById('fTime').value;
-      const msg = `Hola! Quiero agendar un servicio:\n\n👤 Nombre: ${name}\n📞 Teléfono: ${phone}\n📍 Dirección: ${addr || 'Por confirmar'}\n🔧 Servicio: ${service}\n📝 Notas: ${notes || 'Ninguna'}\n📅 Fecha preferida: ${date || 'Por confirmar'}\n🕐 Horario: ${time}\n\n(Vengo desde el sitio web)`;
-      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
-      return false;
-    }
-
     document.querySelectorAll('.blog-cats button').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.blog-cats button').forEach(b => b.classList.remove('active'));
@@ -1358,6 +1394,174 @@
         </ol>
         <p>Estos hábitos no reemplazan un servicio profesional, pero reducen drásticamente el riesgo de infestación.</p>
         <p style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/526563859489?text=Hola!%20Quiero%20preventivo" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Cotizar preventivo</a></p>
+      `},
+      5: { content: `
+        <h2>Hormigas en casa: por qué vuelven y cómo detenerlas</h2>
+        <div class="mmeta"><span>Por Fumiclean Juárez</span></div>
+        <p>Las hormigas entran a las casas de Ciudad Juárez buscando agua y alimento, sobre todo en temporada de calor. Matar las que se ven solo resuelve una parte mínima del problema, porque la colonia sigue activa y enviando más obreras.</p>
+        <h3>Señales de una colonia activa</h3>
+        <p>Filas constantes hacia la cocina o la despensa, hormigas cerca de fregaderos y botes de agua, y pequeños montones de tierra fina junto a muros o banquetas. Si aparecen todos los días en el mismo recorrido, hay una colonia cercana alimentándose de tu casa.</p>
+        <h3>Qué hacer en casa</h3>
+        <p>Limpia de inmediato derrames de azúcar, miel y grasa, guarda los alimentos en recipientes cerrados y seca las superficies húmedas. Revisa también la comida de las mascotas, que es una de sus fuentes favoritas.</p>
+        <h3>Control profesional</h3>
+        <p>El control efectivo busca eliminar la colonia completa y no solo las hormigas visibles. Un tratamiento profesional ataca el origen del problema y reduce las reapariciones.</p>
+        <p style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/526563859489?text=Hola!%20Quiero%20el%20tratamiento%20para%20Hormigas" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Cotizar tratamiento</a></p>
+      `},
+      6: { content: `
+        <h2>Arañas en casa: cuándo preocuparte y cómo prevenirlas</h2>
+        <div class="mmeta"><span>Por Fumiclean Juárez</span></div>
+        <p>La mayoría de las arañas que aparecen en casa son inofensivas y hasta ayudan comiendo otros insectos. El problema empieza cuando encuentran muchos escondites y alimento, o cuando se trata de especies que sí representan un riesgo para la familia.</p>
+        <h3>Dónde se esconden</h3>
+        <p>Esquinas de techos, detrás de muebles, en cajas almacenadas, clósets poco usados y cuartos de tiliches. Si ves telarañas nuevas cada semana, es señal de que hay insectos de los que se alimentan.</p>
+        <h3>Qué hacer en casa</h3>
+        <p>Aspira esquinas y detrás de los muebles, reduce el desorden acumulado, sacude la ropa guardada por mucho tiempo y sella grietas en muros y marcos de ventanas.</p>
+        <h3>Control profesional</h3>
+        <p>Si las arañas aparecen con frecuencia, suele haber otra plaga que las alimenta. Un servicio profesional controla ambas cosas y deja recomendaciones para mantenerlas fuera.</p>
+        <p style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/526563859489?text=Hola!%20Quiero%20control%20de%20ara%C3%B1as" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Cotizar tratamiento</a></p>
+      `},
+      7: { content: `
+        <h2>Garrapatas en el patio: riesgo para tu familia y tus mascotas</h2>
+        <div class="mmeta"><span>Por Fumiclean Juárez</span></div>
+        <p>Las garrapatas se alimentan de sangre y pueden transmitir enfermedades a perros y personas. En Ciudad Juárez su actividad crece con el calor, y un patio con mascotas es el lugar donde más se concentran.</p>
+        <h3>Señales de alerta</h3>
+        <p>Garrapatas visibles en paredes y esquinas del patio, mascotas que se rascan más de lo normal o garrapatas adheridas detrás de las orejas y entre los dedos de las patas. También aparecen en rendijas y juntas de los muros.</p>
+        <h3>Qué hacer en casa</h3>
+        <p>Mantén el pasto corto, retira hojas y objetos acumulados en el patio y revisa a tus mascotas después de cada paseo. Lava sus camas y cobijas con frecuencia durante la temporada de calor.</p>
+        <h3>Control profesional</h3>
+        <p>Romper el ciclo de la garrapata requiere tratar el ambiente completo y repetir según la recomendación del técnico. El servicio profesional se combina con el cuidado veterinario de tus mascotas.</p>
+        <p style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/526563859489?text=Hola!%20Quiero%20el%20tratamiento%20para%20Garrapatas" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Cotizar tratamiento</a></p>
+      `},
+      8: { content: `
+        <h2>Pulgas en casa: señales, ciclo de vida y control</h2>
+        <div class="mmeta"><span>Por Fumiclean Juárez</span></div>
+        <p>Las pulgas llegan a casa con las mascotas y se reproducen en alfombras, tapetes y camas de los animales. Sus huevecillos pueden permanecer semanas en el ambiente y eclosionar poco a poco, por lo que el problema parece no terminar.</p>
+        <h3>Señales de infestación</h3>
+        <p>Picaduras pequeñas en tobillos y piernas, mascotas rascándose sin parar y puntos negros diminutos en el pelaje o en sus camas. Si caminas con calcetines blancos por la alfombra, verás algunas saltar.</p>
+        <h3>Qué hacer en casa</h3>
+        <p>Aspira alfombras, tapetes y orillas de muebles varias veces por semana, lava en agua caliente las camas de las mascotas y mantén su protección antipulgas al día con tu veterinario.</p>
+        <h3>Control profesional</h3>
+        <p>Como los huevecillos eclosionan por etapas, el control de pulgas suele requerir más de una visita. El tratamiento profesional cubre el ambiente completo y corta el ciclo de reproducción.</p>
+        <p style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/526563859489?text=Hola!%20Quiero%20el%20tratamiento%20para%20Pulgas" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Cotizar tratamiento</a></p>
+      `},
+      9: { content: `
+        <h2>Moscas en la cocina: causas y cómo mantenerlas fuera</h2>
+        <div class="mmeta"><span>Por Fumiclean Juárez</span></div>
+        <p>Las moscas se sienten atraídas por la basura, los alimentos expuestos y la humedad. Además de molestas, caminan sobre superficies y comida, por lo que representan un problema de higiene para toda la familia.</p>
+        <h3>Qué las atrae</h3>
+        <p>Botes de basura sin tapa, fruta muy madura, restos de comida en el fregadero, drenajes con residuos y excremento de mascotas en el patio. Una sola fuente de alimento puede mantenerlas viniendo a diario.</p>
+        <h3>Qué hacer en casa</h3>
+        <p>Saca la basura a diario, mantén los botes cerrados y limpios, no dejes platos sucios por la noche y revisa que mosquiteros de puertas y ventanas estén en buen estado.</p>
+        <h3>Control profesional</h3>
+        <p>Si las moscas persisten aun con buena limpieza, puede haber una fuente oculta de reproducción. La inspección profesional la localiza y el tratamiento reduce la población de forma sostenida.</p>
+        <p style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/526563859489?text=Hola!%20Quiero%20control%20de%20moscas" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Cotizar tratamiento</a></p>
+      `},
+      10: { content: `
+        <h2>Mosquitos en temporada de lluvias: cómo proteger tu casa</h2>
+        <div class="mmeta"><span>Por Fumiclean Juárez</span></div>
+        <p>Después de las lluvias, cualquier recipiente con agua se convierte en criadero de mosquitos en Ciudad Juárez. Sus picaduras afectan el descanso de la familia y pueden transmitir enfermedades.</p>
+        <h3>Dónde se reproducen</h3>
+        <p>Cubetas, llantas, macetas con plato, tinacos destapados, charcos que no drenan y hasta tapas de botellas con agua. La hembra deposita sus huevos en agua quieta y en pocos días hay una nueva generación.</p>
+        <h3>Qué hacer en casa</h3>
+        <p>Voltea o tapa todo recipiente que acumule agua, cambia el agua de las mascotas a diario, limpia canaletas y mantén los mosquiteros de ventanas en buen estado.</p>
+        <h3>Control profesional</h3>
+        <p>Cuando la población ya es alta, el tratamiento profesional reduce los mosquitos adultos y, junto con la eliminación de criaderos, mantiene el problema bajo control por más tiempo.</p>
+        <p style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/526563859489?text=Hola!%20Quiero%20control%20de%20mosquitos" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Cotizar tratamiento</a></p>
+      `},
+      11: { content: `
+        <h2>Grillos en casa: por qué entran y cómo evitarlos</h2>
+        <div class="mmeta"><span>Por Fumiclean Juárez</span></div>
+        <p>Los grillos aparecen sobre todo en temporada de calor y después de las lluvias. Entran atraídos por la luz y buscan rincones frescos y húmedos, donde su canto puede volverse una molestia cada noche.</p>
+        <h3>Señales de su presencia</h3>
+        <p>Canto constante dentro de casa por las noches, grillos en lavandería, baño o cochera, y en ocasiones daños en telas o papel almacenado. Suelen concentrarse cerca de puertas y ventanas.</p>
+        <h3>Qué hacer en casa</h3>
+        <p>Sella rendijas bajo las puertas, reduce la humedad en lavandería y baños, retira objetos acumulados junto a los muros exteriores y apaga luces exteriores que no necesites por la noche.</p>
+        <h3>Control profesional</h3>
+        <p>Si entran en cantidad o el canto no te deja dormir, un servicio profesional reduce su población y te indica los puntos de entrada que conviene sellar de forma permanente.</p>
+        <p style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/526563859489?text=Hola!%20Quiero%20control%20de%20grillos" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Cotizar tratamiento</a></p>
+      `},
+      12: { content: `
+        <h2>Pescadito de plata: el insecto de los baños húmedos</h2>
+        <div class="mmeta"><span>Por Fumiclean Juárez</span></div>
+        <p>El pescadito de plata es un insecto pequeño y plateado que vive en lugares húmedos y oscuros. Se alimenta de papel, cartón, pegamentos y restos orgánicos, por lo que puede dañar libros, documentos y ropa almacenada.</p>
+        <h3>Dónde encontrarlo</h3>
+        <p>Baños, lavanderías, bajo fregaderos, en cajas de cartón guardadas y entre libros o papeles. Sale de noche, así que muchas veces solo se descubren sus daños.</p>
+        <h3>Qué hacer en casa</h3>
+        <p>Ventila baños y lavandería, repara fugas pequeñas, guarda documentos y ropa en contenedores plásticos cerrados en lugar de cajas de cartón y evita acumular papel.</p>
+        <h3>Control profesional</h3>
+        <p>Cuando aparecen en varias áreas de la casa, la humedad y los refugios mantienen la población activa. El tratamiento profesional la reduce y te ayuda a corregir las condiciones que la favorecen.</p>
+        <p style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/526563859489?text=Hola!%20Quiero%20control%20de%20pescadito%20de%20plata" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Cotizar tratamiento</a></p>
+      `},
+      13: { content: `
+        <h2>Piojos: cómo detectarlos y limpiar la casa a fondo</h2>
+        <div class="mmeta"><span>Por Fumiclean Juárez</span></div>
+        <p>Los piojos se contagian por contacto cercano y son frecuentes en edad escolar. El tratamiento personal es indispensable, pero la casa también juega un papel importante para evitar que el problema regrese a los pocos días.</p>
+        <h3>Señales de alerta</h3>
+        <p>Comezón intensa en el cuero cabelludo, sobre todo detrás de las orejas y en la nuca, dificultad para dormir y pequeñas liendres adheridas al cabello cerca de la raíz.</p>
+        <h3>Limpieza del hogar</h3>
+        <p>Lava sábanas, fundas, toallas y la ropa reciente en agua caliente, aspira colchones, sillones y alfombras, y limpia peines y cepillos. Los peluches y textiles que no se puedan lavar se pueden guardar en bolsa cerrada por varios días.</p>
+        <h3>Apoyo profesional</h3>
+        <p>En casos repetidos, un servicio profesional puede tratar los textiles y áreas de descanso del hogar como complemento del tratamiento personal, para reducir el riesgo de reinfestación.</p>
+        <p style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/526563859489?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20control%20de%20piojos" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Cotizar tratamiento</a></p>
+      `},
+      14: { content: `
+        <h2>Tijerillas: por qué aparecen en zonas húmedas</h2>
+        <div class="mmeta"><span>Por Fumiclean Juárez</span></div>
+        <p>Las tijerillas se reconocen por las pinzas que tienen al final del cuerpo. No son peligrosas para las personas, pero cuando encuentran humedad y refugio pueden aparecer en cantidad dentro de la casa.</p>
+        <h3>Dónde se esconden</h3>
+        <p>Bajo macetas, entre hojas acumuladas, en baños y lavanderías, y bajo objetos que llevan tiempo en el piso del patio. Entran a la casa buscando frescura durante los días más calurosos.</p>
+        <h3>Qué hacer en casa</h3>
+        <p>Retira hojas y objetos acumulados junto a los muros, ventila las zonas húmedas, repara goteras y sella rendijas en puertas y ventanas a nivel de piso.</p>
+        <h3>Control profesional</h3>
+        <p>Si aparecen a diario en varias habitaciones, un tratamiento profesional reduce su población y se acompaña de recomendaciones para corregir la humedad que las atrae.</p>
+        <p style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/526563859489?text=Hola!%20Quiero%20control%20de%20tijerillas" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Cotizar tratamiento</a></p>
+      `},
+      15: { content: `
+        <h2>Termitas: señales de daño en la madera de tu casa</h2>
+        <div class="mmeta"><span>Por Fumiclean Juárez</span></div>
+        <p>Las termitas se alimentan de madera desde el interior, por lo que el daño suele descubrirse cuando ya avanzó. Puertas, marcos, zoclos y muebles de madera son sus objetivos más comunes en los hogares.</p>
+        <h3>Señales de alerta</h3>
+        <p>Madera que suena hueca al golpearla, pintura que se abomba o se descarapela, pequeños montones de granitos parecidos a aserrín y alas desechadas cerca de ventanas después de días cálidos.</p>
+        <h3>Qué hacer en casa</h3>
+        <p>No muevas ni rompas las piezas afectadas antes de una revisión, evita almacenar madera o cartón pegado a los muros y mantén secas las zonas con madera en contacto con humedad.</p>
+        <h3>Control profesional</h3>
+        <p>El control de termitas requiere una inspección detallada para ubicar la actividad y definir el tratamiento adecuado para cada caso. Detectarlo temprano hace la diferencia en el costo y el alcance del daño.</p>
+        <p style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/526563859489?text=Hola!%20Quiero%20una%20inspecci%C3%B3n%20por%20termitas" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Cotizar inspección</a></p>
+      `},
+      16: { content: `
+        <h2>Cienpiés en casa: qué buscan y cómo prevenirlos</h2>
+        <div class="mmeta"><span>Por Fumiclean Juárez</span></div>
+        <p>El cienpiés doméstico es rápido, de patas largas, y aparece en baños, lavanderías y sótanos. Se alimenta de otros insectos, así que su presencia suele indicar humedad y alimento disponible dentro de casa.</p>
+        <h3>Por qué aparecen</h3>
+        <p>Buscan ambientes húmedos y presas como pescaditos de plata, arañas y cucarachas pequeñas. Si ves cienpiés con frecuencia, es probable que haya otra plaga sosteniéndolos.</p>
+        <h3>Qué hacer en casa</h3>
+        <p>Ventila baños y lavandería, repara fugas, no dejes ropa húmeda acumulada en el piso y sella grietas en zoclos y alrededor de tuberías.</p>
+        <h3>Control profesional</h3>
+        <p>El control efectivo ataca la causa completa: la humedad, los refugios y los insectos de los que se alimentan. Un servicio profesional aborda el problema de raíz.</p>
+        <p style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/526563859489?text=Hola!%20Quiero%20control%20de%20cienpi%C3%A9s" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Cotizar tratamiento</a></p>
+      `},
+      17: { content: `
+        <h2>Avispas y nidos en casa: qué hacer sin ponerte en riesgo</h2>
+        <div class="mmeta"><span>Por Fumiclean Juárez</span></div>
+        <p>Las avispas forman nidos bajo techos, en aleros, árboles y rincones del patio. Defienden su nido con picaduras repetidas, por lo que intentar retirarlo sin equipo puede terminar en un accidente, sobre todo si hay niños o personas alérgicas en casa.</p>
+        <h3>Qué NO hacer</h3>
+        <p>No golpees el nido, no lo rocíes con productos caseros ni intentes quemarlo. Molestar a la colonia provoca ataques y puede empujarla a instalarse en otro punto de la casa.</p>
+        <h3>Qué hacer mientras tanto</h3>
+        <p>Mantén a niños y mascotas alejados de la zona, no dejes bebidas azucaradas ni comida descubierta en el patio y ubica el nido a distancia para poder describirlo al técnico.</p>
+        <h3>Retiro profesional</h3>
+        <p>El retiro seguro de un nido requiere equipo de protección y el procedimiento adecuado según su tamaño y ubicación. Un profesional lo resuelve sin poner en riesgo a tu familia.</p>
+        <p style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/526563859489?text=Hola!%20Necesito%20retiro%20de%20un%20nido%20de%20avispas" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Cotizar servicio</a></p>
+      `},
+      18: { content: `
+        <h2>Escarabajos barrenadores: el daño oculto en la madera</h2>
+        <div class="mmeta"><span>Por Fumiclean Juárez</span></div>
+        <p>Los escarabajos barrenadores de madera depositan sus huevos en muebles, vigas y marcos. Sus larvas se alimentan desde el interior durante meses, y el daño se descubre por los orificios de salida y el polvillo que dejan.</p>
+        <h3>Señales de alerta</h3>
+        <p>Orificios redondos pequeños en la madera, aserrín fino acumulado debajo de muebles o vigas y madera que se desmorona al presionarla. Las piezas antiguas o almacenadas son las más atacadas.</p>
+        <h3>Qué hacer en casa</h3>
+        <p>Separa la pieza afectada de otros muebles de madera, no la muevas por toda la casa y evita aplicar productos por tu cuenta, porque pueden dificultar la revisión del daño real.</p>
+        <h3>Control profesional</h3>
+        <p>Una inspección profesional determina si la actividad sigue presente y qué piezas pueden salvarse. El tratamiento se define según el tipo de madera y el nivel de avance del daño.</p>
+        <p style="margin-top:24px"><a class="btn btn-wa" href="https://wa.me/526563859489?text=Hola!%20Quiero%20una%20inspecci%C3%B3n%20por%20escarabajos%20barrenadores" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Cotizar inspección</a></p>
       `}
     };
     function openPost(n) {
@@ -1375,65 +1579,21 @@
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal() });
     function closeModal() { modal.classList.remove('open'); document.body.style.overflow = '' }
 
-    const chatToggle = document.getElementById('chatToggle');
-    const chatbot = document.getElementById('chatbot');
-    const chatClose = document.getElementById('chatClose');
-    const cbBody = document.getElementById('cbBody');
-    const cbInput = document.getElementById('cbInput');
-    const cbSend = document.getElementById('cbSend');
-    chatToggle.addEventListener('click', () => chatbot.classList.toggle('open'));
-    chatClose.addEventListener('click', () => chatbot.classList.remove('open'));
-
-    const chatResponses = {
-      'precio': 'Nuestros precios: Preventivo desde $700 MXN. Cucarachas desde $1,000. Chinches desde $1,000.',
-      'precios': 'Preventivo: $700 (1 piso) o $900 (2 pisos). Cucarachas: $1,000 inicial. Chinches: $1,000 inicial.',
-      'cucaracha': '🪳 Cucarachas: 2 o 3 servicios, inicial $1,000, eclosiones $600, refuerzo $600. ¿Agendamos?',
-      'cucarachas': '🪳 Cucarachas: 2 o 3 servicios, inicial $1,000, eclosiones $600, refuerzo $600. ¿Agendamos?',
-      'chinche': '🛏️ Chinches: 2-3 servicios, inicial $1,000. Tratamiento especializado.',
-      'chinches': '🛏️ Chinches: 2-3 servicios, inicial $1,000. Tratamiento especializado.',
-      'alacran': '🦂 Tratamiento perimetral para alacranes. Cotización depende del tamaño del inmueble.',
-      'alacranes': '🦂 Tratamiento perimetral para alacranes. Cotización depende del tamaño del inmueble.',
-      'hormiga': '🐜 Hormigas: 1 o 2 servicios, inicial $1,000. Aplicación perimetral exterior.',
-      'raton': '🐜 Otras plagas: si tienes problema con alguna plaga distinta, contáctanos por WhatsApp y te confirmamos si podemos atenderla.',
-      'rata': '🐜 Otras plagas: si tienes problema con alguna plaga distinta, contáctanos por WhatsApp y te confirmamos si podemos atenderla.',
-      'agendar': 'Perfecto 📅 Puedes agendar desde la sección Contacto o por WhatsApp al 656-385-9489.',
-      'horario': '🕐 Lun-Sáb de 8:00 am a 7:00 pm en Ciudad Juárez y área metropolitana.',
-      'horarios': '🕐 Lun-Sáb de 8:00 am a 7:00 pm en Ciudad Juárez y área metropolitana.',
-      'donde': '📍 Damos servicio en toda Ciudad Juárez y área metropolitana.',
-      'direccion': '📍 Damos servicio en toda Ciudad Juárez y área metropolitana.',
-      'garantia': '✅ Sí, todos los servicios incluyen garantía por escrito.',
-      'telefono': '📞 Puedes llamarnos al 656-385-9489 o escribirnos por WhatsApp.',
-      'embarazada': '🤰 Por precaución, NO aplicamos tratamientos rutinarios en hogares con embarazadas, bebés o lactancia.',
-      'bebe': '👶 Por precaución, NO aplicamos tratamientos rutinarios en hogares con bebés o embarazadas.'
-    };
-    function getBotReply(msg) {
-      const lower = msg.toLowerCase();
-      for (const key in chatResponses) if (lower.includes(key)) return chatResponses[key];
-      return 'Para una respuesta detallada, contáctanos por WhatsApp al 656-385-9489. ¡Estamos para ayudarte! 💬';
-    }
-    function addMsg(text, isUser) {
-      const div = document.createElement('div');
-      div.className = 'msg ' + (isUser ? 'user' : 'bot');
-      div.innerHTML = text;
-      cbBody.appendChild(div);
-      cbBody.scrollTop = cbBody.scrollHeight;
-    }
-    function sendChat(text) {
-      if (!text.trim()) return;
-      addMsg(text, true);
-      cbInput.value = '';
-      setTimeout(() => addMsg(getBotReply(text), false), 600);
-    }
-    cbSend.addEventListener('click', () => sendChat(cbInput.value));
-    cbInput.addEventListener('keypress', e => { if (e.key === 'Enter') sendChat(cbInput.value) });
-    document.querySelectorAll('[data-quick]').forEach(b => {
-      b.addEventListener('click', () => sendChat(b.dataset.quick));
-    });
-  </script>
+    
+    </script>
 <script>
 document.addEventListener('click', function(e){
   var a = e.target.closest('a[href*="wa.me"]');
   if (a && window.gtag) { gtag('event', 'clic_whatsapp', { event_category: 'contacto', event_label: a.href }); }
+});
+</script>
+
+<script>
+document.querySelectorAll('[data-flip]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var card = b.closest('.plan');
+    if (card) card.classList.toggle('flipped');
+  });
 });
 </script>
 </body>
