@@ -30,7 +30,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" referrerpolicy="no-referrer" />
 
   <script type="application/ld+json">
@@ -488,6 +487,56 @@
 
 <style>
 .contact-split { grid-template-columns: 1fr }
+</style>
+  <!-- Capa de diseño profesional: eliminar este bloque restaura el diseño anterior -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style id="pro-theme">
+    :root{
+      --color-primary:#e9a23b; --color-secondary:#e9a23b;
+      --color-bg:#0d121c; --color-bg-2:#121927; --color-bg-3:#1a2334;
+      --color-text:#eef0f4; --color-muted:#a3adc0; --color-border:rgba(255,255,255,.10);
+      --glass:rgba(255,255,255,.035); --glass-border:rgba(255,255,255,.11);
+      --font-heading:"Archivo",system-ui,sans-serif; --font-body:"Source Sans 3",system-ui,sans-serif;
+      --border-radius:10px; --shadow-card:0 1px 2px rgba(0,0,0,.3),0 8px 24px -16px rgba(0,0,0,.5);
+    }
+    html.light{
+      --color-primary:#9a5b00; --color-secondary:#9a5b00;
+      --color-bg:#f7f8fa; --color-bg-2:#fff; --color-bg-3:#eef0f4;
+      --color-text:#14213d; --color-muted:#4d5a73; --color-border:rgba(20,33,61,.12);
+      --glass-border:rgba(20,33,61,.12); --shadow-card:0 1px 2px rgba(20,33,61,.06),0 8px 24px -16px rgba(20,33,61,.2);
+    }
+    body{font-size:1.0625rem;line-height:1.6}
+    h1,h2,h3,h4{font-weight:700;letter-spacing:-.015em;line-height:1.15;text-wrap:balance}
+    p{text-wrap:pretty}
+    .h-title{font-size:clamp(1.9rem,4vw,2.75rem)}
+    .h-title .g,.hero-text h1 .g{background:none;-webkit-text-fill-color:currentColor;color:var(--color-primary)}
+    section.block{padding:80px 0}
+    .eyebrow{background:none;border:0;border-radius:0;padding:0;letter-spacing:.08em;font-weight:700;font-size:.78rem}
+    .btn{border-radius:8px;padding:13px 24px;font-weight:700}
+    .btn-primary,html.light .btn-primary{background:#e9a23b;color:#14130f;box-shadow:none}
+    .btn-wa{background:#137a43;box-shadow:none}
+    .btn-wa:hover{background:#0f6637;box-shadow:none;transform:none}
+    .btn-primary:hover{background:#f2b259;box-shadow:none;transform:none}
+    .btn-ghost:hover{transform:none}
+    .why-card,.plan,.post,.value,.tech,.testi-card,.tab-inner,.float-card{border-radius:10px;box-shadow:var(--shadow-card)}
+    .why-card:hover,.plan:hover,.post:hover,.value:hover{transform:none;border-color:var(--color-primary);box-shadow:var(--shadow-card)}
+    .plan.feat,.plan.feat-green{border-width:2px}
+    .tab-btn,.blog-cats button{border-radius:8px}
+    #particles{display:none}
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    #hero{background:#0d121c}
+    html.light #hero{background:#f7f8fa}
+    .why-card p,.value p,.tech p,.proc-step p,.hero-text p.sub{font-size:1rem}
+    .nav-links a{font-size:.98rem}
+    .proc-step .n,.proc-step.lit .n{box-shadow:none}
+    @media (max-width:760px){.hero-art{max-width:230px;margin-inline:auto}.hero-art .badge-logo{max-width:170px;max-height:170px}}
+  </style>
+<style id="flip-fix">
+/* Arreglo del giro en celular */
+.flip-face:not(.flip-back){-webkit-transform:rotateY(0deg);transform:rotateY(0deg)}
+.flip-face{transition:visibility 0s linear .11s}
+.flip-face.flip-back,.plan.flipped .flip-face:not(.flip-back){visibility:hidden}
+.plan.flipped .flip-face.flip-back{visibility:visible}
 </style>
 </head>
 <body>
