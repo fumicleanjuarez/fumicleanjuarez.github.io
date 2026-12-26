@@ -467,14 +467,15 @@
 </script>
 
 <style>
-.plan.flipcard { background: transparent; border: none; padding: 0; perspective: 1400px }
+.plan.flipcard { background: transparent; border: none; padding: 0; perspective: 1400px; -webkit-perspective: 1400px }
 .plan.flipcard:hover { transform: none; box-shadow: none }
-.flip-inner { position: relative; display: grid; height: 100%; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.2,.7,.3,1) }
-.plan.flipped .flip-inner { transform: rotateY(180deg) }
+.flip-inner { position: relative; display: grid; height: 100%; -webkit-transform-style: preserve-3d; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.2,.7,.3,1) }
+.plan.flipped .flip-inner { -webkit-transform: rotateY(180deg); transform: rotateY(180deg) }
 .flip-face { grid-area: 1 / 1; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: var(--color-bg-2); border: 1.5px solid var(--color-border); border-radius: 22px; padding: 34px 28px; display: flex; flex-direction: column; text-align: center }
 .flip-face.feat { border-color: var(--color-primary); background: linear-gradient(180deg, rgba(245,166,35,.1), var(--color-bg-2)) }
-.flip-back { transform: rotateY(180deg) }
+.flip-back { -webkit-transform: rotateY(180deg); transform: rotateY(180deg); justify-content: center }
 .flip-face .card-actions { margin-top: auto; display: flex; flex-direction: column; gap: 10px }
+.flip-face.flip-back .card-actions { margin-top: 20px }
 .flip-btn { padding: 9px 14px; font-size: .8rem }
 .pest-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0 20px }
 .pest-chips span { border: 1px solid var(--color-border); background: rgba(255,255,255,.04); border-radius: 999px; padding: 6px 13px; font-size: .8rem; color: var(--color-text) }
